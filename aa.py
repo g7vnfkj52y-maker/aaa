@@ -21,6 +21,6 @@ def add_usd(usd, df):
 
 df_money = pd.read_csv('money.csv')
 
-add_byn(165.42, df_money)
+add_usd(52, df_money)
 
 df_money.to_csv('money.csv', index=False)
