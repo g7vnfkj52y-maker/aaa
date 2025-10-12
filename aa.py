@@ -2,9 +2,9 @@ import pandas as pd
 
 
 def add_byn(byn, df):
-    byn *= 0.8
+    byn /= 0.8
     df['здоровье'] += byn * 0.05
-    df['еда обычная'] += byn * 0.3
+    df['еда обычная'] += byn * 0.25
     df['перекусы в универе'] += byn * 0.1
     df['кафе'] += byn * 0.07
     df['развлечения'] += byn * 0.03
@@ -14,6 +14,7 @@ def add_byn(byn, df):
     df['деньги на интернет'] += byn * 0.02
     df['деньги на телефон'] += byn * 0.04
     df['коммуналка'] += byn * 0.05
+    df['быт'] += byn * 0.05
 
 def add_usd(usd, df):
     df['на квартиру'] += usd * 0.75
@@ -21,6 +22,6 @@ def add_usd(usd, df):
 
 df_money = pd.read_csv('money.csv')
 
-add_usd(52, df_money)
-
+print(df_money.sum(axis=1))
 df_money.to_csv('money.csv', index=False)
+
